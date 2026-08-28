@@ -1,0 +1,48 @@
+.intent-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.intent-meter__svg-wrapper {
+  position: relative;
+}
+
+.intent-meter__bg {
+  fill: none;
+  stroke: var(--border-default);
+}
+
+.intent-meter__progress {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--transition-spring);
+}
+
+.intent-meter--low .intent-meter__progress { stroke: var(--color-warning); }
+.intent-meter--medium .intent-meter__progress { stroke: var(--color-secondary); }
+.intent-meter--high .intent-meter__progress { stroke: var(--color-success); }
+
+.intent-meter__content {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intent-meter__value {
+  font-weight: bold;
+  color: var(--text-primary);
+}
+.intent-meter--sm .intent-meter__value { font-size: var(--font-size-sm); }
+.intent-meter--md .intent-meter__value { font-size: var(--font-size-xl); }
+.intent-meter--lg .intent-meter__value { font-size: var(--font-size-3xl); }
+
+.intent-meter__label {
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  text-align: center;
+}

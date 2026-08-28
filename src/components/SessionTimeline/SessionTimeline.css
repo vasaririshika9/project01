@@ -1,0 +1,114 @@
+.session-timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-lg) 0;
+}
+
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.timeline-step__marker {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-default);
+  z-index: 2;
+  transition: all var(--transition-base);
+}
+
+.timeline-step__icon {
+  font-size: var(--font-size-md);
+}
+
+.timeline-step__connector {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border-default);
+  z-index: 1;
+}
+
+.timeline-step__content {
+  margin-top: var(--space-sm);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timeline-step__label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.timeline-step__time {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+/* Status variants */
+.timeline-step--completed .timeline-step__marker {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--bg-primary);
+}
+
+.timeline-step--completed .timeline-step__connector {
+  background: var(--color-success);
+}
+
+.timeline-step--active .timeline-step__marker {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.2);
+  animation: pulse 2s infinite;
+}
+
+.timeline-step--active .timeline-step__label {
+  color: var(--color-primary);
+}
+
+.timeline-step--pending .timeline-step__connector {
+  border-top: 2px dashed var(--border-default);
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  .session-timeline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+
+  .timeline-step {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .timeline-step__connector {
+    top: 40px;
+    left: 19px;
+    width: 2px;
+    height: calc(100% + var(--space-lg));
+  }
+
+  .timeline-step__content {
+    margin-top: 0;
+    margin-left: var(--space-md);
+    text-align: left;
+    align-items: flex-start;
+  }
+}

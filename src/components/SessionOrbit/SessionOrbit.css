@@ -1,0 +1,98 @@
+.session-orbit {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.session-orbit__track {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 1px solid var(--border-default);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.session-orbit__center {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: bold;
+  padding: var(--space-md);
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  z-index: 10;
+  box-shadow: var(--shadow-glow);
+}
+
+.session-orbit__node {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-default);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+}
+
+.orbit-node-label {
+  position: absolute;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.session-orbit__node--top { top: 38px; left: 138px; }
+.session-orbit__node--top .orbit-node-label { top: -25px; }
+
+.session-orbit__node--right { top: 138px; right: 38px; }
+.session-orbit__node--right .orbit-node-label { right: -60px; }
+
+.session-orbit__node--bottom { bottom: 38px; left: 138px; }
+.session-orbit__node--bottom .orbit-node-label { bottom: -25px; }
+
+.session-orbit__node--left { top: 138px; left: 38px; }
+.session-orbit__node--left .orbit-node-label { left: -50px; }
+
+/* States */
+.orbit-node--completed {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+.orbit-node--completed .orbit-node-label { color: var(--color-success); }
+
+.orbit-node--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px var(--color-primary);
+  transform: scale(1.2);
+}
+.orbit-node--active .orbit-node-label { 
+  color: var(--color-primary); 
+  font-weight: bold;
+}
+
+.session-orbit__satellite {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  top: 45px;
+  left: 145px;
+  transform-origin: 5px 105px; /* Radius + center offset */
+  animation: orbit 10s linear infinite;
+  box-shadow: 0 0 8px var(--color-secondary);
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,46 @@
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl, 48px) var(--space-md, 16px);
+  text-align: center;
+  background: var(--bg-card, #1A2138);
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.06));
+  border-radius: var(--radius-lg, 16px);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.error-state__icon {
+  font-size: var(--font-size-4xl, 48px);
+  margin-bottom: var(--space-md, 16px);
+}
+
+.error-state__title {
+  margin: 0 0 var(--space-sm, 8px) 0;
+  color: var(--text-primary, #FFFFFF);
+  font-size: var(--font-size-xl, 20px);
+}
+
+.error-state__message {
+  margin: 0 0 var(--space-xl, 32px) 0;
+  color: var(--text-secondary, #A0AEC0);
+  font-size: var(--font-size-base, 16px);
+}
+
+.error-state__retry-btn {
+  background: var(--color-primary, #6C63FF);
+  color: #FFFFFF;
+  border: none;
+  padding: var(--space-sm, 8px) var(--space-xl, 32px);
+  border-radius: var(--radius-md, 10px);
+  font-size: var(--font-size-base, 16px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast, 150ms);
+}
+
+.error-state__retry-btn:hover {
+  background: #5B54E5;
+}

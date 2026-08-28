@@ -1,0 +1,90 @@
+.category-card {
+  background: var(--bg-card, #1A2138);
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.06));
+  border-left: 4px solid var(--category-color, var(--color-primary));
+  border-radius: var(--radius-lg, 16px);
+  padding: var(--space-lg, 24px);
+  cursor: pointer;
+  transition: all var(--transition-base, 250ms);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-card:hover, .category-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 0 15px -3px var(--category-color);
+  border-color: var(--border-hover, rgba(255,255,255,0.18));
+  outline: none;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at top right, var(--category-color), transparent 70%);
+  opacity: 0.05;
+  transition: opacity var(--transition-base, 250ms);
+  pointer-events: none;
+}
+
+.category-card:hover::before {
+  opacity: 0.1;
+}
+
+.category-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.category-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-md, 16px);
+}
+
+.category-card__icon {
+  font-size: var(--font-size-3xl, 36px);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: var(--bg-elevated, #212B45);
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid var(--border-default, rgba(255,255,255,0.1));
+}
+
+.category-card__count {
+  font-size: var(--font-size-xs, 12px);
+  color: var(--text-secondary, #A0AEC0);
+  background: var(--bg-surface, #151B2E);
+  padding: var(--space-xs, 4px) var(--space-sm, 8px);
+  border-radius: var(--radius-full, 50%);
+  border: 1px solid var(--border-subtle, rgba(255,255,255,0.06));
+}
+
+.category-card__title {
+  margin: 0 0 var(--space-xs, 4px) 0;
+  font-size: var(--font-size-xl, 20px);
+  color: var(--text-primary, #FFFFFF);
+  font-weight: 600;
+}
+
+.category-card__description {
+  margin: 0;
+  font-size: var(--font-size-sm, 14px);
+  color: var(--text-secondary, #A0AEC0);
+  line-height: 1.5;
+  flex-grow: 1;
+}
